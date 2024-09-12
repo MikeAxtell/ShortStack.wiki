@@ -50,6 +50,21 @@ Once the track is initially loaded, adjust the settings to set "renderer type" t
 
 [[https://github.com/MikeAxtell/ShortTracks/blob/main/img/xyplot.png|alt=xyplot]]
 
+Then, adjust the color of each track such that the negative and positive strand tracks for each size have the same color. In track settings, select "Edit colors/arrangement". Here's a suggested color scheme:
+
+- 21 plus and minus: blue
+- 22 plus and minus: mediumseagreen
+- 23-24 plus and minus: tomato
+- other : gray
+
+[[https://github.com/MikeAxtell/ShortTracks/blob/main/img/order_and_color.png|alt=color_multi_wiggle]]
+
+Your final multi-wiggle track should look like:
+
+[[https://github.com/MikeAxtell/ShortTracks/blob/main/img/readlength_stranded_multiline.png|alt=final_multiwig_track]]
+
+
+
 
 
 ## IGV
