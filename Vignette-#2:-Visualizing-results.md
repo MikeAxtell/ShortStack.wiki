@@ -80,6 +80,7 @@ You can then add tracks using "File --> Load from file". Tracks you likely want 
 
 Your view will look something like this:
 
+[[https://github.com/MikeAxtell/ShortStack/blob/master/img/IGV_screenshot.png|alt=igv_screenshot]]
 
 
  
