@@ -1,2 +1,2 @@
 # microRNA annotations
-If ShortStack is asked to annotate *MIRNA* loci (`--known_miRNAs` and/or `--dn_mirna`) and one or more loci pass all the criteria, then there will be a folder 
+If ShortStack is asked to annotate *MIRNA* loci (`--known_miRNAs` and/or `--dn_mirna`) and one or more loci pass all the criteria, then there will be a directory called "?" in the main output directory. Inside are PDF image files for each locus that passed all *MIRNA* criteria. The PDF images show the predicted secondary structure of a hypothetical precursor RNA. *It is important to note that the start and stop of this precursor are NOT EXPERIMENTALLY DETERMINED.* Instead, the precursor RNA is simply extended ~20 nucleotides on either end of the microRNA / miRNA* duplex. 
