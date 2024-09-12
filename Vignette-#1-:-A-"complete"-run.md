@@ -1,6 +1,6 @@
 # Vignette #1: A full run
 
-A "full" run of ShortStack uses all of the possible steps and produced all output files except for bigwig (bw) files (see figure below).
+A "full" run of ShortStack uses all of the possible steps and produces all output files except for bigwig (bw) files (see figure below).
 
 [[https://github.com/MikeAxtell/ShortStack/blob/master/img/ShortStack_icons_grey_bw.png|alt=shortstack_workflow_grey_bw]]
 
