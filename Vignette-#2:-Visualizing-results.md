@@ -63,10 +63,6 @@ Your final multi-wiggle track should look like:
 
 [[https://github.com/MikeAxtell/ShortTracks/blob/main/img/readlength_stranded_multiline.png|alt=final_multiwig_track]]
 
-
-
-
-
 ## IGV
-
+The [IGV](https://igv.org/) genome browser is popular and easy to use. 
  
