@@ -63,6 +63,23 @@ Your final multi-wiggle track should look like:
 
 [[https://github.com/MikeAxtell/ShortTracks/blob/main/img/readlength_stranded_multiline.png|alt=final_multiwig_track]]
 
-## IGV
-The [IGV](https://igv.org/) genome browser is popular and easy to use. 
+## IGV Desktop
+The [IGV](https://igv.org/) genome browser is popular and easy to use. Here I use the Desktop version. Because it doesn't support multi-wiggle tracks we should *NOT* use the strand- and length-specific tracks described above. Instead, use ShortTracks to create a "simple" bigwig track. This track aggregates total small RNA coverage regardless of RNA length or genomic strand. Like before, this single bigwig track is scaled in units of reads per million mapped (RPMM).
+
+```
+ShortTracks --mode simple --bamfile ExampleShortStackRun/merged_alignments.bam
+```
+
+In IGV, use "Genomes --> Load genome from file" to load the genome FASTA file used for your analysis.
+
+You can then add tracks using "File --> Load from file". Tracks you likely want are:
+- `Results.gff3` , showing the ShortStack-derived clusters from your run.
+- `known_miRNAs.gff3`, showing the aligned locations of each sequence provided in the `--known_miRNAs` file of the ShortStack run.
+- Protein-coding mRNAs (gff or bed): This is not made by ShortStack, you'll need to obtain that from another source for your genome of interest.
+- The simple bigwig track. In my example, this is called `merged_alignments.bw`.
+
+Your view will look something like this:
+
+
+
  
