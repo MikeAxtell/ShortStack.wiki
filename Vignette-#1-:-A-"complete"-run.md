@@ -46,12 +46,7 @@ ShortStack --genomefile Arabidopsis_thalianaTAIR10.fa --readfile SRR3222443.fast
 - `--known_miRNAs ath_known_miRNAs.fasta` is used to guide ShortStack in separating *MIRNA* loci from other types of small RNA clusters. The sequences provided in this file are first mapped to the reference genome, keeping all exact matches. For each aligned position, ShortStack will first ask whether there are any sRNA-seq reads aligned at that genomic position. If not, there is no evidence for microRNA expression and the search stops. If there are expressed reads matching the known microRNA, ShortStack will look carefully at the predicted secondary structure of a potential precursor transcript. If the secondary structure conforms to accepted patterns (see, for instance, [Axtell and Meyers, 2018](https://doi.org/10.1105/tpc.17.00851)), then ShortStack looks for microRNA / microRNA* accumulation patterns in the aligned sRNA-seq data. If those patterns pass relative to annotation criteria ([Axtell and Meyers, 2018](https://doi.org/10.1105/tpc.17.00851)), then the locus is annotated as a *MIRNA*.
 - `--dn_mirnas` tells ShortStack to also look for *de novo MIRNA* loci that may not necessarily be analyzed based on the sequences provided in `--known_miRNAs`. The same secondary structure and expression criteria apply to these annotations.
 
-# Using and understanding the output
-## Results.txt
-The core job of ShortStack is to annotate "clusters" of small RNAs based on alignment proximity in a reference genome and on expression level. Clusters are then analyzed with respect to small RNA size, strandedness, and other parameters useful for small RNA classification. The `Results.txt` file is a tab-delimited text file that contains the core results of all of these analyses. The details of this file are in the [README](https://github.com/MikeAxtell/ShortStack)
-## Counts.txt
-This is a tab-delimted text file that lists the raw numbers of aligned small RNAs in each cluster by library. It is only created if more than one sRNA-seq library was input via `--readfile`, when multiple bam files are input via `--bamfile`, or when a single bam file input via `--bamfile` contains readgroups. This file is designed for use in differential expression analyses.
-## 
+
 
 
 
