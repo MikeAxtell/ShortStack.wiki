@@ -29,10 +29,26 @@ ShortTracks --mode readlength --stranded --bamfile ExampleShortStackRun/merged_a
 
 This creates 8 bigwig files separated by RNA length and genomic strand. Sizes are 21nts, 22nts, 23 & 24nts, and others. Strands are plus (p) and minus (m). *Importantly these bigwig files are quantified in reads per million mapped (RPMM), with the mapped denominator being all aligned reads regardless of length or strand*. This means that they can be quantitatively compared.
 
-To load Jbrowse-Desktop, first obtain and install the application [per instructions](https://jbrowse.org/jb2/). Load the genomic file used as the reference. Start a new session, then use the JBrowse Available Tracks dialog to add browser tracks. You can add the following using the **Default add track workflow**:
+To load Jbrowse-Desktop, first obtain and install the application [per instructions](https://jbrowse.org/jb2/). Load the genomic file used as the reference. Start a new session, then use the JBrowse Available Tracks dialog to add browser tracks. You can add the following using the **Default add track workflow** (Add a track --> Default add track workflow):
 - `Results.gff3` , showing the ShortStack-derived clusters from your run.
 - `known_miRNAs.gff3`, showing the aligned locations of each sequence provided in the `--known_miRNAs` file of the ShortStack run.
-- 
+- Protein-coding mRNAs (gff or bed): This is not made by ShortStack, you'll need to obtain that from another source for your genome of interest.
+
+To load the bigwigs as a multi-bigwig track, use the "Add a track" tab and select the "Multi-wiggle Track" selector. Use "Choose files from your computer" and select the 8 relevant files. In my example those files would be:
+```
+merged_alignments_21_m.bw
+merged_alignments_21_p.bw
+merged_alignments_22_m.bw
+merged_alignments_22_p.bw
+merged_alignments_23-24_m.bw
+merged_alignments_23-24_p.bw
+merged_alignments_other_m.bw
+merged_alignments_other_p.bw
+```
+
+Once the track is initially loaded, adjust the settings to set "renderer type" to either "xyplot" or "multiline"
+
+[[https://github.com/MikeAxtell/ShortTracks/blob/main/img/xyplot.png|alt=xyplot]]
 
 
 
