@@ -82,5 +82,7 @@ Your view will look something like this:
 
 [[https://github.com/MikeAxtell/ShortStack/blob/master/img/IGV_screenshot.png|alt=igv_screenshot]]
 
+## CAUTION using bam files on browsers
+As of version 4.1.0 ShortStack's alignments use "condensed reads". Within a FASTQ file, multiple reads with the exact same sequence are "condensed" into a single FASTA entry. The number of original reads is noted in the FASTA header. The condensed reads are aligned to the genome. If multi-mapped, ShortStack allocated the reads using custom tags in the BAM format. See the [main README](https://github.com/MikeAxtell/ShortStack) for details. The result is that a single "alignment" line in the BAM file may represent more than one read. Genome browsers have no way of knowing this. Thus, any "coverage" plots produced from bam files by genome browsers will be misleading. An alignment that represents 10,000 reads, for example, would only show a coverage value of 1. **Strongly suggest not loading ShortStack's bam files onto genome browsers** for this reason. Instead, using the bigwig files (see above) for accurate visualization of sRNA-seq read coverage.
 
  
