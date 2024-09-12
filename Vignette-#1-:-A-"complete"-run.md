@@ -2,6 +2,8 @@
 
 A "full" run of ShortStack uses all of the possible steps (see figure below).
 
+[[https://github.com/MikeAxtell/ShortStack/blob/master/img/ShortStack_icons.png|alt=shortstack_workflow]]
+
 ## Inputs
 - genome sequence in FASTA format, not yet indexed for bowtie nor for samtools
 - one or more untrimmed FASTQ files of small RNA-seq data.
@@ -9,6 +11,7 @@ A "full" run of ShortStack uses all of the possible steps (see figure below).
 - A set of known mature microRNA sequences that the user wishes to search for (FASTA format, one sequence line per miRNA).
 
 ## Example data
+This can be obtained from many places, including my server here:
 ### Arabidopsis thaliana genome
 ```
 curl https://plantsmallrnagenes.science.psu.edu/ath-b10/Arabidopsis_thalianaTAIR10.fa -ko Arabidopsis_thalianaTAIR10.fa
@@ -18,8 +21,22 @@ First install NCBI's sra-tools. Assuming that `conda` is installed and the Bioco
 ```
 conda create sra-tools sra-tools
 ```
+Then, the three files can be retrieved from SRA like so:
+```
+conda activate sra-tools
+prefetch SRR3222443 SRR3222444 SRR3222445
+fasterq-dump SRR3222443 SRR3222444 SRR3222445
+```
+Be sure to switch back to your conda ShortStack environment. For instance, if you named your ShortStack environment "ShortStack4" as suggested in the [installation instructions](https://github.com/MikeAxtell/ShortStack), then:
+```
+conda activate ShortStack4
+```
+### known microRNAs
+To get a list of known miRNAs, we will use all [miRBase](https://www.mirbase.org/) annotated mature miRNAs from miRBase. First, download the mature.fa file from miRBase at <https://mirbase.org/download/>. Then filter it to get only the ath ones (e.g. the ones from A. thaliana).
+```
+grep -A 1 '>ath' mature.fa | grep -v '\-\-' > ath_known_miRNAs.fasta
+```
  
 
-[[https://github.com/MikeAxtell/ShortStack/blob/master/img/ShortStack_icons.png|alt=shortstack_workflow]]
 
 
