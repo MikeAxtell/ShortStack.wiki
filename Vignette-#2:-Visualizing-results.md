@@ -21,7 +21,18 @@ ShortStack's output includes files that are directly useful for loading onto gen
 First create bigwig formatted tracks of small RNA coverage by size and strand. There are two ways to do this:
 
 1. During the ShortStack run itself, use the option `--make_bigwigs`. This tells `ShortStack` to use `ShortTracks` to create the desired bigwig files after alignments. The `--make_bigwigs` option has no effect unless `ShortStack` is actually aligning reads.
-2. Use `ShortTracks` to make the bigwig tracks manually, using an existing BAM file. `ShortTracks` will be installed in the same environment along with `ShortStack`. Here's how to make bigwig files by read length and strand.
+2. Use `ShortTracks` to make the bigwig tracks manually, using an existing BAM file. `ShortTracks` will be installed in the same environment along with `ShortStack`. Here's how to make bigwig files by read length and strand, using an existing `ShortStack`-created bam file:
+
+```
+ShortTracks --mode readlength --stranded --bamfile ExampleShortStackRun/merged_alignments.bam
+```
+
+This creates 8 bigwig files separated by RNA length and genomic strand. Sizes are 21nts, 22nts, 23 & 24nts, and others. Strands are plus (p) and minus (m). *Importantly these bigwig files are quantified in reads per million mapped (RPMM), with the mapped denominator being all aligned reads regardless of length or strand*. This means that they can be quantitatively compared.
+
+To load Jbrowse-Desktop, first obtain and install the application [per instructions](https://jbrowse.org/jb2/). Load the genomic file used as the reference. Start a new session, then use the JBrowse Available Tracks dialog to add browser tracks. You can add the following using the **Default add track workflow**:
+- `Results.gff3` , showing the ShortStack-derived clusters from your run.
+- `known_miRNAs.gff3`, showing the aligned locations of each sequence provided in the `--known_miRNAs` file of the ShortStack run.
+- 
 
 
 
