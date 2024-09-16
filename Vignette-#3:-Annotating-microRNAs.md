@@ -23,6 +23,14 @@ awk -F'\t' '$NF != "NA" && $20 == "N"' Results.txt
 The names of the matching known_miRNAs will provide a good start on proper naming and annotation of the *MIRNA* loci.
 
 ### Use bedtools intersect with gff3/bed of known *MIRNA* loci
-A more effective method to annotate is to intersect locations of ShortStack-discovered Clusters with the genomic locations of previously known *MIRNA* loci from the genome. This requires a bed- or gff3-formatted file of previously known *MIRNA* loci. This will have to be provided from some other annotation source.
+A more effective method to annotate is to intersect locations of ShortStack-discovered Clusters with the genomic locations of previously known *MIRNA* loci from the genome. This is more effective compared to intersecting against mature miRNA alignments because mature miRNAs are often encoded by multiple paralogs in a given genome. In contrast, the *MIRNA* precursor is unique. This requires a bed- or gff3-formatted file of previously known *MIRNA* loci. This will have to be provided from some other annotation source. One way to accomplish this would be to blast the relevant hairpin sequences from miRBase against the reference genome of interest and re-format the top / exact hits into bed of gff3 format.
 
-The `
+`bedtools intersect` may be used to find overlaps between ShortStack-called *de novo* clusters and the previously known hairpins. Note that the `bedtools` suite is required for ShortStack so `bedtools` will be installed in the ShortStack environment. This uses the `Results.gff3` file made by ShortStack and the bed or gff3 file that the user provides listing genomic locations of previously annotated *MIRNA* hairpins.
+
+```
+bedtools intersect -loj -s -a [annotated_hairpins.gff3/bed] -b Results.gff3 
+```
+
+The example command above will perform a "left outer join" such that each entry from the [annotated_hairpins.gff3/bed] will be listed at least once, and every overlap with entries from `Results.gff3` (from ShortStack) is reported. The `-s` switch requires overlaps to have the same genomic strand. `bedtools intersect` is quite flexible and users should consult the [manual](https://bedtools.readthedocs.io/en/latest/content/tools/intersect.html) for further instructions.
+
+
