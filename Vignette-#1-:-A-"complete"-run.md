@@ -38,13 +38,13 @@ grep -A 1 '>ath' mature.fa | grep -v '\-\-' > ath_known_miRNAs.fasta
 # Execute the full run
 In this example 6 threads are requested. Adjust this based on your system.
 ```
-ShortStack --genomefile Arabidopsis_thalianaTAIR10.fa --readfile SRR3222443.fastq SRR3222444.fastq SRR3222445.fastq --autotrim --threads 6 --outdir ExampleShortStackRun --known_miRNAs ath_known_miRNAs.fasta --dn_mirnas
+ShortStack --genomefile Arabidopsis_thalianaTAIR10.fa --readfile SRR3222443.fastq SRR3222444.fastq SRR3222445.fastq --autotrim --threads 6 --outdir ExampleShortStackRun --known_miRNAs ath_known_miRNAs.fasta --dn_mirna
 ```
 
 ## Command details
 - `--autotrim` tells ShortStack that the reads from `--readfile` need to be adapter trimmed, and that ShortStack should infer the adapter sequence. This is the recommended way to trim the adapters off of sRNA-seq data.
 - `--known_miRNAs ath_known_miRNAs.fasta` is used to guide ShortStack in separating *MIRNA* loci from other types of small RNA clusters. The sequences provided in this file are first mapped to the reference genome, keeping all exact matches. For each aligned position, ShortStack will first ask whether there are any sRNA-seq reads aligned at that genomic position. If not, there is no evidence for microRNA expression and the search stops. If there are expressed reads matching the known microRNA, ShortStack will look carefully at the predicted secondary structure of a potential precursor transcript. If the secondary structure conforms to accepted patterns (see, for instance, [Axtell and Meyers, 2018](https://doi.org/10.1105/tpc.17.00851)), then ShortStack looks for microRNA / microRNA* accumulation patterns in the aligned sRNA-seq data. If those patterns pass relative to annotation criteria ([Axtell and Meyers, 2018](https://doi.org/10.1105/tpc.17.00851)), then the locus is annotated as a *MIRNA*.
-- `--dn_mirnas` tells ShortStack to also look for *de novo MIRNA* loci that may not necessarily be analyzed based on the sequences provided in `--known_miRNAs`. The same secondary structure and expression criteria apply to these annotations.
+- `--dn_mirna` tells ShortStack to also look for *de novo MIRNA* loci that may not necessarily be analyzed based on the sequences provided in `--known_miRNAs`. The same secondary structure and expression criteria apply to these annotations.
 
 
 
